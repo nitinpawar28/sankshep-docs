@@ -92,12 +92,14 @@ be cited by line.
     # sankshep-explorer, sankshep-architect
     tools: ['sankshep/*', 'todo']
     # sankshep-implementer
-    tools: ['sankshep/*', 'edit', 'execute', 'todo']
+    tools: ['sankshep/*', 'edit', 'editfiles', 'execute', 'runcommandinterminal', 'todo']
     # sankshep-reviewer
-    tools: ['sankshep/*', 'execute', 'todo']
+    tools: ['sankshep/*', 'execute', 'runcommandinterminal', 'todo']
     ```
 
-    The built-in `read` and `search` tools are left out on purpose.
+    The built-in `read` and `search` tools are left out on purpose. `editfiles` and `runcommandinterminal` are
+    Visual Studio's names for the edit and terminal tools (5.0.2 and later): both hosts read the same file, and
+    VS Code ignores the names it does not know.
 
 === "Claude Code"
 
@@ -118,8 +120,10 @@ be cited by line.
     `.claude/agents/` files, and the `.mdc` rule tells it to prefer Sankshep.
 
 !!! note "Not yet confirmed in Visual Studio"
-    Visual Studio reads `.github/agents/` but names its built-in tools differently from VS Code. Whether it
-    honours, ignores or rejects the VS Code tool names has not been confirmed. If the agents do not load
+    Visual Studio reads `.github/agents/` but names its built-in tools differently from VS Code. From 5.0.2 the
+    files also carry Visual Studio's own names for its edit and terminal tools, read from its 18.8.2
+    assemblies, and Visual Studio shows a missing-tools banner for the VS Code names beside them. That the
+    agents then work end to end in Visual Studio has not been confirmed. If the agents do not load
     there, run `sankshep init --hosts claude,agents,cursor` and tell us in an
     [issue](https://github.com/nitinpawar28/sankshep-docs/issues).
 
