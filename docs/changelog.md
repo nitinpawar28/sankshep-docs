@@ -1,12 +1,57 @@
 # Changelog
 
-Notable changes by release. The current release is **5.0.1**.
+Notable changes by release. The current release is **5.0.2**.
 
 !!! note "Corrected against the tags"
 
     Two entries below were previously filed under the wrong release, and the largest change in 1.6.0 was
     missing entirely. Each attribution here has been checked with `git tag --contains` against the commit
     that made it.
+
+## 5.0.2
+
+*2026-12-09 — a security release for the container image, ten fixes, and dependency updates; nothing a caller
+sends or parses changes.*
+
+**If you run the container image, move to `v5.0.2`.** The 5.0.1 image carries glibc 2.39-0ubuntu8.12, which has
+a HIGH vulnerability (CVE-2026-136270), and the .NET 10.0.15 runtime, which the 10.0.16 servicing release has
+since patched; an image pinned to 5.0.1's digest keeps both. The `dotnet tool` package runs on your host's glibc
+and .NET runtime, so for it your host's own updates are the remedy, and upgrading brings the fixes below.
+
+### Security
+
+- **The image upgrades glibc to 2.39-0ubuntu8.13**, which fixes CVE-2026-136270. Ubuntu published the fix hours
+  after Microsoft built the .NET 10.0.16 image this release starts from, so the image upgrades `libc6` and
+  `libc-bin` itself, to exactly that version, until a rebuilt base image exists.
+- **The image runs on .NET 10.0.16**, up from 10.0.15. Microsoft's release notes list 23 vulnerabilities fixed
+  in it, some in Windows-only components.
+
+### Fixed
+
+- **`find` cites the current line range of a chunk after an edit above it.** An unchanged method kept its old
+  `path:start-end` after lines were added above it, so the locator numbered the wrong lines. No index rebuild is
+  needed: a stale range heals the next time its file is re-indexed.
+- **`outline` on a subdirectory prints locators `read` can resolve:** `## server/Orders.cs`, not `## Orders.cs`.
+- **`outline` lists files in a fixed order**, so the same repository gives the same outline on every machine.
+- **`recall format=markdown` and `report` write Gregorian dates whatever the machine's locale.** On a Thai or
+  Arabic regional setting a 2026 date was written as 2569 or 1448.
+- **The two vector backends agree on ties**, so which one serves an index no longer shows in `find`'s answer.
+- **Editing `.gitignore` wakes the watch-mode refresh**, so a file a removed rule had hidden is indexed at once.
+- **A query in an accented or non-Latin alphabet keeps its words whole.** "Größe" and "обработчик" used to
+  leave no keyword at all. Chinese, Japanese, Korean and Thai are not segmented.
+- **A bundled file no longer ends the search for the files after it.** A one-line minified script larger than
+  the whole `tokenBudget` made every file ranked after it "withheld" while the budget was nearly empty. It is
+  now passed over and named once as withheld.
+- **Masking a line that holds many connection strings takes time in proportion to the line.** A one-line file
+  with two thousand of them took more than two seconds.
+
+### Changed
+
+- **The VS Code agent files `sankshep init` writes also name Visual Studio's edit and terminal tools**,
+  `editfiles` and `runcommandinterminal`, beside VS Code's `edit` and `execute`. Run `sankshep init` again to
+  update files you have not edited; a file you edited is left alone.
+- **Dependency updates.** SQLite 3.54.0, the .NET 10.0.16 packages, and Microsoft.ML.Tokenizers 3.0.0, which
+  ships four fewer third-party packages. Token counts, and the ids the embedding model receives, are unchanged.
 
 ## 5.0.1
 
