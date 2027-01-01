@@ -1,12 +1,18 @@
 # Changelog
 
-Notable changes by release. The current release is **5.0.1**.
+Notable changes by release. The current release is **5.0.3**.
 
 !!! note "Corrected against the tags"
 
     Two entries below were previously filed under the wrong release, and the largest change in 1.6.0 was
     missing entirely. Each attribution here has been checked with `git tag --contains` against the commit
     that made it.
+
+## 5.0.3
+
+*2027-01-01*
+
+- **The container image is no longer published; install from NuGet.** Wording on these pages was made plainer.
 
 ## 5.0.1
 

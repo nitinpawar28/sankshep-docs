@@ -309,4 +309,4 @@ For a .NET + Angular stack specifically: **C#/.NET compresses very well** (verbo
 
 ---
 
-*Sankshep is a proprietary MCP server, free to install and use. Because it speaks the standard protocol, one build works across GitHub Copilot Chat, Claude Code, Claude Desktop, and Cursor — with whatever model you've selected in each.*
+*Sankshep is an MCP server, free to install and use. Because it speaks the standard protocol, one build works across GitHub Copilot Chat, Claude Code, Claude Desktop, and Cursor — with whatever model you've selected in each.*

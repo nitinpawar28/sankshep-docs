@@ -66,7 +66,7 @@ ignores them.
 
 Everything Sankshep logs goes to **stderr**, on both transports. Under stdio that is required — stdout
 carries the JSON-RPC frames — and the HTTP host uses the same stream so the rule is a property of the
-process, not of one transport. Docker, Kubernetes, systemd and journald all capture both streams.
+process, not of one transport. systemd and journald capture both streams.
 
 These are ASP.NET Core's own variables rather than Sankshep's, so they are not in the tables above, but
 they are the ones operators reach for.
@@ -103,7 +103,7 @@ Logging__LogLevel__Microsoft.AspNetCore=Information
 
 !!! danger "Raising the log level cannot make the server print your code — by design"
     The MCP SDK logs **whole JSON-RPC payloads** at `Trace` and `Debug`: every tool argument and result,
-    which for this product means source code, search queries and remembered facts. Before 2.0.0,
+    which for this tool means source code, search queries and remembered facts. Before 2.0.0,
     `Logging__LogLevel__Default=Trace` — the first thing anyone tries when an MCP server misbehaves —
     echoed all of it to stderr under stdio, and to the log aggregator under HTTP.
 
@@ -146,5 +146,5 @@ These are read by the benchmark eval harness (`Sankshep.Evals`), **not** the MCP
 (plus optional `*_BASE_URL` / `*_MODEL`). See [Benchmarks](benchmarks.md).
 
 `SANKSHEP_REQUIRE_MODEL` and `SANKSHEP_REQUIRE_VEC0` are **test-suite** knobs: they make a test run fail
-instead of skip when the embedding model or the sqlite-vec native is absent. Nothing in the product reads
+instead of skip when the embedding model or the sqlite-vec native is absent. Nothing in the tool reads
 them.

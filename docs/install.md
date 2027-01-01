@@ -1,8 +1,8 @@
 # Install
 
 Sankshep is a .NET tool. Install it once, then point any MCP client at it. It speaks MCP over **stdio**
-by default (the individual-developer path) and can also serve **Streamable HTTP** for services and
-containers (see [Deployment](deployment.md)).
+by default (the individual-developer path) and can also serve **Streamable HTTP** for shared
+services (see [Deployment](deployment.md)).
 
 ## Install the tool
 
@@ -21,10 +21,8 @@ packaged fails cleanly at install rather than at runtime:
     cleanly at install" was never true, which is why withdrawing it is breaking rather than a cleanup.
 
     **An Intel Mac on 2.0.0 keeps working exactly as it did** — those packages stay on nuget.org,
-    because published packages are immutable — but cannot install or update to 3.0.0 or later. **The
-    container image runs fully on an Intel Mac**, since it is published for `linux/amd64`; it serves the
-    HTTP transport, and the `docker run` recipe on [Deployment](deployment.md#docker) sets the key and the
-    `Host` allow-list 4.0.0 requires. Apple Silicon is unaffected: use `osx-arm64`.
+    because published packages are immutable — but cannot install or update to 3.0.0 or later.
+    Apple Silicon is unaffected: use `osx-arm64`.
 
 ```bash
 dotnet tool install -g sankshep
@@ -131,8 +129,8 @@ client to launch `sankshep serve --repo <your-repo>`.
 
 ## Connect over HTTP (remote clients)
 
-For a shared or containerized server, run Sankshep in Streamable-HTTP mode and point clients at the URL
-instead of launching a subprocess. Start the server (see [Deployment](deployment.md) for service/container
+For a shared server, run Sankshep in Streamable-HTTP mode and point clients at the URL
+instead of launching a subprocess. Start the server (see [Deployment](deployment.md) for service
 setup):
 
 ```bash

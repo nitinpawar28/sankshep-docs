@@ -31,7 +31,7 @@ repository and seconds on a small one.
 ## 2. Intel Macs cannot install or update to this release
 
 **Who it affects:** macOS on Intel hardware (`osx-x64`). Apple Silicon is unaffected.
-**What you do:** stay on 2.0.0, or run the container image over HTTP.
+**What you do:** stay on 2.0.0.
 
 `sankshep.osx-x64` is no longer published. It existed up to 2.0.0 and should not have:
 **Microsoft.ML.OnnxRuntime ships no `osx-x64` native**, so the package installed, ran, and answered
@@ -41,18 +41,10 @@ answered 503 for the life of the process.
 
 Withdrawing a platform people were partly using is a breaking change, which is why this release is 3.0.0.
 
-**Your options, in order of least disruption:**
+**Your option:**
 
-1. **Stay on 2.0.0.** Those packages remain on nuget.org — published packages are immutable — and behave
+**Stay on 2.0.0.** Those packages remain on nuget.org — published packages are immutable — and behave
    exactly as they did. You keep the six tools that worked.
-2. **Use the container image**, which runs fully on an Intel Mac because it is published for
-   `linux/amd64`. The image serves the **HTTP transport**.
-
-    Running the image as a stdio server is **not supported**. Its entrypoint always starts the HTTP
-    transport, and anything after the image name in `docker run` is appended to that entrypoint rather
-    than replacing it, so `docker run -i ... serve --repo /repo` still selects the HTTP transport, not
-    stdio. The working recipe, with the key and `Host` allow-list that 4.0.0 requires, is on
-    [Deployment](deployment.md#docker); point your client at the HTTP URL as on [Install](install.md#connect-over-http-remote-clients).
 
 ---
 

@@ -1,7 +1,7 @@
 # Architecture
 
 A curated look at the engineering behind Sankshep — the design decisions and the boundaries that keep it
-fast, private, and maintainable. (The product source is private; this is the architecture story, not the
+fast, private, and maintainable. (The source is private; this is the architecture story, not the
 implementation.)
 
 ## The three-layer model
@@ -15,7 +15,7 @@ for the full picture.
 
 ## Local-first, zero-egress by default
 
-The load-bearing product promise: **local-only, no repo content or telemetry leaves your machine by
+The load-bearing promise: **local-only, no repo content or telemetry leaves your machine by
 default.** The one outbound exception is a one-time, checksum-verified download of the public embedding
 model on the first `index`/semantic `find` (no repo content is sent) — disableable for air-gapped use
 with `SANKSHEP_MODEL_OFFLINE=1` + `SANKSHEP_MODEL_DIR`.
@@ -31,8 +31,8 @@ with `SANKSHEP_MODEL_OFFLINE=1` + `SANKSHEP_MODEL_DIR`.
 ## One binary, two transports
 
 The same executable serves **stdio** (the individual-developer default, unchanged and never regressed)
-and **Streamable HTTP** (for services and containers), chosen at startup. Everything additive — HTTP,
-Docker, services, Kubernetes, auth — is off the stdio hot path.
+and **Streamable HTTP** (for shared services), chosen at startup. Everything additive — HTTP,
+services, auth — is off the stdio hot path.
 
 ## The dependency fence
 

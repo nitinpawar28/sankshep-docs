@@ -11,9 +11,8 @@ Coming from 2.0.0 or earlier? Read [Upgrading to 3.0.0](upgrading-3.0.md) first 
 
 ## 1. A routable `--http` bind needs `SANKSHEP_ALLOWED_HOSTS`
 
-**Who it affects:** `docker run`, compose, the Windows Service or systemd with a non-loopback
-`ASPNETCORE_URLS`, or any other non-loopback bind. Helm users need do nothing: the chart sets the list, and
-`allowedHosts.enabled: false` now renders `*`.
+**Who it affects:** the Windows Service or systemd with a non-loopback
+`ASPNETCORE_URLS`, or any other non-loopback bind.
 **What you do:** set it to the host names clients send (comma-separated; a port is ignored), or to `*` to
 accept any `Host` deliberately — `Origin` validation stays on either way.
 
@@ -33,7 +32,7 @@ Refusing to start: the server binds a non-loopback address and SANKSHEP_ALLOWED_
 ## 2. API keys shorter than 32 characters refuse to start
 
 **Who it affects:** anyone setting `SANKSHEP_API_KEYS` or `SANKSHEP_API_KEY` on any `--http` start,
-loopback included; Helm `auth.apiKeys` / `auth.existingSecret` (a short key crash-loops the pod); Windows
+loopback included, and Windows
 Service and systemd installs that pass a key.
 **What you do:** generate a key with `openssl rand -hex 32`, then re-issue it to your clients.
 
@@ -147,12 +146,6 @@ excerpts, in `get_context` and in `search_code` hits.
 - **Exit code 1 for every startup refusal**, one line on stderr.
 - **Zero egress by default**, the loopback default bind, .NET 10, MCP SDK 2.2.0 and the four protocol
   revisions, and the published platforms (`win-x64`, `linux-x64`, `linux-arm64`, `osx-arm64`).
-
-## Verifying what you pulled
-
-New in 4.0.0, the image and the chart are signed. [Security → supply chain](security.md#supply-chain) gives
-the `cosign verify` command; the Helm chart's package is not yet publicly pullable, so for now only the image
-can be checked by a reader.
 
 ## If something goes wrong
 

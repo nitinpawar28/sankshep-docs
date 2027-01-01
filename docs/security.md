@@ -53,7 +53,7 @@ file in your repository: `recall format=markdown` returns `DECISIONS.md` text fo
 `sankshep --http` binds `http://127.0.0.1:8080` — **loopback only** — by default, a DNS-rebinding defense.
 stdio mode has no network surface at all.
 
-**The HTTP server fails closed.** If it is bound to a non-loopback interface (a container/Kubernetes
+**The HTTP server fails closed.** If it is bound to a non-loopback interface (for example
 `ASPNETCORE_URLS=0.0.0.0`) with authentication set to `None`, it **refuses to start** — you must either
 configure authentication or explicitly accept the exposure:
 
@@ -67,9 +67,7 @@ bind with no `SANKSHEP_ALLOWED_HOSTS` (set the names clients use, or `*` to acce
 `SANKSHEP_OAUTH_AUTHORITY` / `SANKSHEP_OAUTH_AUDIENCE` — which used to fall back silently to API-key mode or
 to no authentication. The exact lines are on [Troubleshooting](troubleshooting.md).
 
-Health probes stay anonymous. The Helm chart is **secure by default**: it surfaces an `auth` block, will
-not serve unauthenticated on `0.0.0.0` unless you opt in, and renders the `Host` allow-list (`*` when you
-disable it).
+Health probes stay anonymous.
 
 ## Hardening & verified posture
 
@@ -85,7 +83,6 @@ These controls are enforced in code and covered by tests/CI:
 | **Untrusted repos** | `.gitignore` matching is ReDoS-safe — every pattern compiles with `RegexOptions.NonBacktracking`, which guarantees linear time in the input length. `.docx`/`.pdf` extraction is size-capped against decompression bombs, source files have their own byte cap, and directory walks are iterative and symlink-cycle-safe. A directory that cannot be read yields a **partial** result rather than failing the whole call. Nothing in a served repository is configuration: neither transport reads `appsettings.json`. |
 | **Auth** | Fails closed on unauthenticated non-loopback binds; since 4.0.0 also on a non-loopback bind with no `Host` allow-list, on an API key under 32 characters, and on half an OAuth configuration. API keys compared with a constant-time equality. |
 | **Secrets** | API keys / tokens are never written to logs; all logging is paths/errors/counts only. Since 5.0.0, secret values in the files `read` and `find` return are masked as `[MASKED len=N]` by default and listed in the header by file, line and key, and the index masks them before storing anything. A caller over stdio can pass `secrets="reveal"`; over HTTP only the server-side `SANKSHEP_SECRETS=reveal` reveals them. |
-| **Isolation** | The image runs as a non-root user. A read-only root filesystem and dropping all Linux capabilities are **runtime** settings, not image ones: the Helm chart sets both, and the `docker run` recipe on the [deployment page](deployment.md) passes them. |
 
 ## Security review — who did it, and what that is worth
 
@@ -127,33 +124,9 @@ short-lived NuGet key at release time, so **no long-lived API key is stored** an
 enforced at build time: the real vulnerability codes (**NU1901–NU1904**) are treated as build **errors**, so
 a flagged advisory fails the build — that's how the OpenTelemetry 1.10.0 CVE was caught.
 
-Container images are published to GHCR and run as a non-root user. **A read-only root filesystem and
-dropped capabilities come from how you RUN the image, not from the image itself** — nothing an image
-contains can enforce either. The Helm chart sets `readOnlyRootFilesystem: true` and `drop: [ALL]`, and the
-`docker run` recipe on the [deployment page](deployment.md) passes `--read-only --cap-drop=ALL`; a bare
-`docker run` gets neither.
-
-The image pins **both** its base images by digest, and it carries a full SLSA provenance statement and an
-SPDX SBOM, which `docker buildx imagetools inspect` will show you. Every build restores the exact dependency
-graph CI tested, from committed lock files, since 3.0.0. The embedding-model download is SHA-256 verified and
-fail-closed. For the strictest posture, pin the image by digest and side-load the model.
-
-**Since 4.0.0 the image and the Helm chart are signed**, keylessly through Sigstore, by the release
-workflow's own identity, and the release verifies both signatures before it finishes. Earlier releases carry
-no signature. Check that the image you pulled was produced by that workflow for that tag:
-
-```bash
-cosign verify \
-  --certificate-identity "https://github.com/nitinpawar28/sankshep/.github/workflows/release.yml@refs/tags/v5.0.1" \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/nitinpawar28/sankshep:v5.0.1
-```
-
-The chart is signed the same way, but its package is not yet publicly pullable (see
-[Deployment](deployment.md#kubernetes)), so for now only the image can be verified by a reader. Two more
-gates sit in front of a release since 4.0.0: the image is scanned, and a fixable HIGH or CRITICAL finding
-stops the release before any package reaches nuget.org; and the release requires green package, container,
-compose, air-gap and cluster smoke results for the commit being tagged.
+Every build restores the exact dependency graph CI tested, from committed lock files, since 3.0.0. The
+embedding-model download is SHA-256 verified and fail-closed. For the strictest posture, side-load the
+model.
 
 ## Supported versions
 
@@ -168,5 +141,5 @@ the problem before a fix exists.
 [**→ Report a vulnerability privately**](https://github.com/nitinpawar28/sankshep-docs/security/advisories/new)
 
 This opens a GitHub private security advisory visible only to the maintainer, and you'll get a response there.
-(Sankshep's product source is a private repository, so vulnerability reports are received through this public
+(Sankshep's source is a private repository, so vulnerability reports are received through this public
 project's advisory channel.) See also [`SECURITY.md`](https://github.com/nitinpawar28/sankshep-docs/security/policy).

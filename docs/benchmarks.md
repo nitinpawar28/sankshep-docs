@@ -27,7 +27,7 @@ not marketed**. Two things are quantified: how many tokens are saved, and whethe
     used an 8-question set that lived in an untracked script and was never committed, so nobody, including
     its author, could re-run exactly it. This set is committed, so a number can be argued with.
 
-A real, **proprietary production C# service** (private) — 8 questions across its order-execution
+A real, **private production C# service** — 8 questions across its order-execution
 subsystem, **52 atomic, verified facts**, each read and checked against the cited method and then
 confirmed by an adversarial re-read that refused 12 of 64 candidates. Individual files range from ~750
 to ~37,000 tokens, so the set exercises both small files and a file far larger than a typical budget.
@@ -185,7 +185,7 @@ What you can regenerate yourself, and what you cannot:
 - **The recall table:** the eval harness takes a YAML of `{ id, query, paths, token_budget, key_points }`
   (facts made **atomic** and verified against the cited code), drives the server over stdio, and emits a
   recall-vs-compression table (plus a composed-vs-naive comparison). It is **not distributed** — no NuGet
-  package or container image contains it — so today only the maintainer can run it.
+  package contains it — so today only the maintainer can run it.
 
 !!! note "Roundtrips"
     The composer's headline benefit — *fewer roundtrips* — is the hardest to quantify in a single-shot

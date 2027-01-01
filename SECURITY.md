@@ -12,7 +12,7 @@ This opens a private advisory visible only to you and the maintainer. Include a 
 affected version (`sankshep --version`), steps to reproduce, and any suggested remediation. You can expect an
 acknowledgement within a few days; please allow time for a fix before public disclosure.
 
-Sankshep's product source is a private repository, so vulnerability reports for the tool are received through
+Sankshep's source is a private repository, so vulnerability reports for the tool are received through
 this public documentation project's advisory channel.
 
 ## Security posture

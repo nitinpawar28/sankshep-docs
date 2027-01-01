@@ -9,7 +9,7 @@ dotnet tool install -g sankshep
 sankshep --version
 ```
 
-For containers, Windows Service, systemd, air-gap, see [Deployment](deployment.md).
+For a shared HTTP server, Windows Service, systemd or air-gap, see [Deployment](deployment.md).
 
 ## 2. Connect your MCP client
 

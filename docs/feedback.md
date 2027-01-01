@@ -1,6 +1,6 @@
 # Feedback
 
-Sankshep's product source is **private** and it does not accept external pull requests — but bug reports
+Sankshep's source is **private** and it does not accept external pull requests — but bug reports
 and feature suggestions are genuinely welcome and read.
 
 ## Report a bug or suggest a feature
