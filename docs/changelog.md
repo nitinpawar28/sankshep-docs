@@ -298,7 +298,7 @@ deferred with their reasons stated.
 - **A fail-closed refusal exits 1** with one line on stderr, instead of `0xE0434352` and a stack trace.
 
 **Chart 1.3.0** renders the `Host` allow-list by default, drops an unused API token from the pod, and gives
-the liveness probe a workable timeout. **Breaking for Ingress users** — see the upgrade page.
+the liveness probe a workable timeout. **Breaking for Ingress users** of that chart, which is no longer published.
 
 Runtime moves to **.NET 10** and the MCP SDK to **2.2.0**; the server answers protocol revisions
 `2024-11-05`, `2025-03-26`, `2025-06-18` and `2025-11-25`.

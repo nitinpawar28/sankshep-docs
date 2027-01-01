@@ -58,8 +58,8 @@ real captured I/O in the [tool reference](tool-reference.md):
 - **[Troubleshooting](troubleshooting.md)** · **[Security & privacy](security.md)** · **[Architecture](architecture.md)** — when something misbehaves, what stays local, and the engineering behind it.
 
 !!! note "Free to use"
-    Sankshep is free to install and use, on any number of machines you control. Two things the licence
-    does not permit: hosting it as a service to third parties, and modifying it or building derivative
-    works from it. Its source is private and it does not accept external pull requests — but the tool
+    Sankshep is free to install and use, on any number of machines you control. Among the things the
+    licence does not permit are hosting it as a service to third parties, and modifying it or building
+    derivative works from it. Its source is private and it does not accept external pull requests — but the tool
     itself stays a public, free-to-install package. The full `LICENSE` ships inside the NuGet package.
     See [Feedback](feedback.md) to reach the maintainer.

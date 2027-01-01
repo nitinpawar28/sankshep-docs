@@ -41,4 +41,4 @@ trim it.
 ## License
 
 Documentation content: Copyright © 2026 Nitin Pawar. The Sankshep software is governed by its own
-license (see the LICENSE).
+license (see the LICENSE file inside the NuGet package).

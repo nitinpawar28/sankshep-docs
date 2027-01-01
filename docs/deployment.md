@@ -14,6 +14,7 @@ telemetry by default, no outbound network at rest.
 
     - **stdio** is the supported mode. It is what the test suite, the protocol-conformance checks and
       the benchmarks all exercise.
+    - **HTTP mode** is driven over Streamable HTTP in CI on every change.
     - **The Windows Service, systemd and OAuth** are shipped and tested at the unit level, but have **not
       been verified end to end in an elevated Windows session, under systemd, or against a live identity
       provider.** They are expected to work; nobody has watched them work.
@@ -138,6 +139,7 @@ For a fully disconnected deployment, building from source is not an option, beca
 distributed. What you can do is **mirror the packages into your own feed.** Pull `sankshep` and the
 RID-specific package for your platform from nuget.org into your internal NuGet feed, then
 `dotnet tool install -g sankshep --source <your-feed>`.
+
 ## Authentication
 
 The HTTP surface is unauthenticated on the loopback default. On any **non-loopback bind** it is

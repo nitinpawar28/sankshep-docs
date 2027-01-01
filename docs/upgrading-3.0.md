@@ -41,10 +41,8 @@ answered 503 for the life of the process.
 
 Withdrawing a platform people were partly using is a breaking change, which is why this release is 3.0.0.
 
-**Your option:**
-
-**Stay on 2.0.0.** Those packages remain on nuget.org — published packages are immutable — and behave
-   exactly as they did. You keep the six tools that worked.
+**Your option:** stay on 2.0.0. Those packages remain on nuget.org — published packages are immutable — and
+behave exactly as they did. You keep the six tools that worked.
 
 ---
 
