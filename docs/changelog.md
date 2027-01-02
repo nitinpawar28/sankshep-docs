@@ -21,7 +21,7 @@ sends or parses changes.*
 
 The 5.0.1 container image carries glibc 2.39-0ubuntu8.12, which has a HIGH vulnerability (CVE-2026-136270), and
 the .NET 10.0.15 runtime, which the 10.0.16 servicing release has since patched; the image of this release has
-neither. From 5.0.3 no container image is published. The `dotnet tool` package runs on your host's glibc and
+neither. The 5.0.2 image is the last one published and has the fix; no image gets further fixes. The `dotnet tool` package runs on your host's glibc and
 .NET runtime, so for it your host's own updates are the remedy, and upgrading brings the fixes below.
 
 ### Security

@@ -6,7 +6,8 @@ can run as a Windows Service or a systemd service. Everything below is **opt-in 
 telemetry by default, no outbound network at rest.
 
 !!! note "Container image"
-    From version 5.0.3 the container image is no longer published. Install from NuGet: see [Install](install.md).
+    From version 5.0.3 the container image is no longer published, and images of earlier versions get no further
+    fixes. Install from NuGet: see [Install](install.md).
 
 !!! warning "How much of this is verified, and how much is only shipped"
 
