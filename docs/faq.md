@@ -8,12 +8,11 @@ The first time you use embeddings (`index`, or a semantic `find` against a non-e
 downloads the local embedding model (~127 MiB, once, checksum-verified). It is fully offline afterwards. For
 air-gapped hosts, side-load the model and set `SANKSHEP_MODEL_OFFLINE=1` — see [Deployment](deployment.md#air-gapped-zero-egress).
 
-## My container / Helm pod won't start — "Refusing to start … no authentication"
+## My HTTP server won't start — "Refusing to start … no authentication"
 
 Since 1.8.0 the HTTP server **fails closed** on a non-loopback bind (`0.0.0.0`) when auth is `None`. Configure
 `SANKSHEP_API_KEYS` (or `SANKSHEP_OAUTH_*`), or — only on a trusted, network-isolated deployment — set
-`SANKSHEP_ALLOW_UNAUTHENTICATED=1`. Since 4.0.0 a container also needs `SANKSHEP_ALLOWED_HOSTS` (the Helm
-chart sets it), every API key must be at least 32 characters, and OAuth needs both of its variables or
+`SANKSHEP_ALLOW_UNAUTHENTICATED=1`. Since 4.0.0 a routable bind also needs `SANKSHEP_ALLOWED_HOSTS`, every API key must be at least 32 characters, and OAuth needs both of its variables or
 neither — each refusal is one line on stderr, quoted on [Troubleshooting](troubleshooting.md). See also
 [Security → network exposure](security.md#network-exposure-http-mode).
 

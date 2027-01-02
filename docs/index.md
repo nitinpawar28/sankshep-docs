@@ -7,7 +7,7 @@ drops the excess.
 
 **Maximum context, minimum tokens — [with the benchmarks to prove it](benchmarks.md).**
 
-Sankshep is a proprietary [MCP](https://modelcontextprotocol.io) server, written in C#/.NET 10, that
+Sankshep is an [MCP](https://modelcontextprotocol.io) server, written in C#/.NET 10, that
 gives MCP clients — VS Code Copilot Chat, Claude Code, Claude Desktop, Cursor — **token-minimized,
 relevance-ranked codebase context**, plus a **persistent, per-repo memory** of facts and decisions.
 
@@ -54,13 +54,12 @@ real captured I/O in the [tool reference](tool-reference.md):
 - **[Upgrading to 5.0.0](upgrading-5.0.md)** — every tool is renamed in 5.0.0, with no aliases; the mapping and what to change.
 - **[Tool reference](tool-reference.md)** — every tool's arguments and a real captured request/response.
 - **[How it works](how-it-works.md)** — the three-layer model, MCP, and where Sankshep fits.
-- **[Deployment](deployment.md)** — Docker, Windows Service, systemd, Kubernetes, air-gap.
+- **[Deployment](deployment.md)** — HTTP mode, Windows Service, systemd, air-gap.
 - **[Troubleshooting](troubleshooting.md)** · **[Security & privacy](security.md)** · **[Architecture](architecture.md)** — when something misbehaves, what stays local, and the engineering behind it.
 
-!!! note "Proprietary, free to use"
-    Sankshep is proprietary software, **free to install and use** (including commercially), on any number
-    of machines you control. Two things the licence does not permit: hosting it as a service to third
-    parties, and modifying it or building derivative works from it — a container image derived from the
-    published one included. Its source is private and it does not accept external pull requests — but the
-    tool itself stays a public, free-to-install package. The full `LICENSE` ships inside the NuGet package
-    and at `/app/LICENSE` in the container image. See [Feedback](feedback.md) to reach the maintainer.
+!!! note "Free to use"
+    Sankshep is free to install and use, on any number of machines you control. Among the things the
+    licence does not permit are hosting it as a service to third parties, and modifying it or building
+    derivative works from it. Its source is private and it does not accept external pull requests — but the tool
+    itself stays a public, free-to-install package. The full `LICENSE` ships inside the NuGet package.
+    See [Feedback](feedback.md) to reach the maintainer.

@@ -35,7 +35,7 @@ its `-wal`/`-shm` siblings.
 **Applies to: anything that parses `search_code` output. Action: change the parser.**
 
 Hits used to come back as a single JSON line inside a text block, with every newline, quote and tab
-escaped — the form a model reads worst, and pure token overhead in a product whose purpose is spending
+escaped — the form a model reads worst, and pure token overhead in a tool whose purpose is spending
 fewer tokens. The result is now the same shape `get_context` already used:
 
 ```text
@@ -59,26 +59,10 @@ model came to state that code did not exist. Run `index_repo` first.
 
 ---
 
-## 3. Helm users behind an Ingress will get 403 until they act
+## 3. Helm chart users: the `Host` allow-list
 
-**Applies to: chart users with an Ingress. Action: one value.**
-
-Chart 1.3.0 renders the `Host` allow-list by default, derived from the release's own Service DNS plus the
-loopback names a `kubectl port-forward` makes a browser send. An **Ingress hostname cannot be derived from
-anything the chart knows**, so it has to be declared:
-
-```yaml
-allowedHosts:
-  extra: ["sankshep.internal.example.com"]
-```
-
-`allowedHosts.enabled: false` restores the previous behaviour exactly. (From 4.0.0 it renders
-`SANKSHEP_ALLOWED_HOSTS=*`, because the server now refuses a routable bind with no list; `*` accepts any
-`Host` deliberately, with `Origin` validation still on. See [Upgrading to 4.0.0](upgrading-4.0.md).)
-
-**Health probes are exempt either way**, so this can never take the pod down — the deployment comes up
-healthy and refuses traffic, which is the failure mode you want of the two. `NOTES.txt` prints the
-effective list after install.
+This step applied only to the Kubernetes chart, which is no longer part of what is published, so there is
+nothing to do here.
 
 ---
 

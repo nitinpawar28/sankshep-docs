@@ -110,8 +110,7 @@ See [Install → HTTP clients](install.md#connect-over-http-remote-clients) and 
 
 ## HTTP mode: `Refusing to start ... NO authentication on a non-loopback address`
 
-A non-loopback bind (`ASPNETCORE_URLS=http://0.0.0.0:8080` — the default in the container image and Helm
-chart) with no authentication **fails closed** rather than serve MCP tools, `/dashboard` and `/api/stats` to
+A non-loopback bind (`ASPNETCORE_URLS=http://0.0.0.0:8080`) with no authentication **fails closed** rather than serve MCP tools, `/dashboard` and `/api/stats` to
 the network unauthenticated.
 
 Since 2.0.0 the refusal is **one line on stderr and exit code 1**. It used to surface as an unhandled
@@ -125,8 +124,8 @@ updating. Resolve it one of three ways:
 - **Bind loopback** — unset `ASPNETCORE_URLS` so it returns to `127.0.0.1:8080`.
 - **Trusted, network-isolated host only** — set `SANKSHEP_ALLOW_UNAUTHENTICATED=1` to acknowledge the exposure.
 
-`SANKSHEP_ALLOWED_HOSTS` restricts the Host header but does **not** satisfy this gate. On the container and
-Helm defaults (`0.0.0.0`) you also need it set, or the next refusal follows — the Helm chart sets it for you.
+`SANKSHEP_ALLOWED_HOSTS` restricts the Host header but does **not** satisfy this gate. On a routable bind
+(`0.0.0.0`) you also need it set, or the next refusal follows.
 
 ## HTTP mode: `Refusing to start: the server binds a non-loopback address and SANKSHEP_ALLOWED_HOSTS is not set`
 

@@ -1,12 +1,63 @@
 # Changelog
 
-Notable changes by release. The current release is **5.0.1**.
+Notable changes by release. The current release is **5.0.3**.
 
 !!! note "Corrected against the tags"
 
     Two entries below were previously filed under the wrong release, and the largest change in 1.6.0 was
     missing entirely. Each attribution here has been checked with `git tag --contains` against the commit
     that made it.
+
+## 5.0.3
+
+*2027-01-02*
+
+- **The container image is no longer published; install from NuGet.** Wording on these pages was made plainer.
+
+## 5.0.2
+
+*2026-12-09 — a security release for the container image, ten fixes, and dependency updates; nothing a caller
+sends or parses changes.*
+
+The 5.0.1 container image carries glibc 2.39-0ubuntu8.12, which has a HIGH vulnerability (CVE-2026-136270), and
+the .NET 10.0.15 runtime, which the 10.0.16 servicing release has since patched; the image of this release has
+neither. The 5.0.2 image is the last one published and has the fix; no image gets further fixes. The `dotnet tool` package runs on your host's glibc and
+.NET runtime, so for it your host's own updates are the remedy, and upgrading brings the fixes below.
+
+### Security
+
+- **The image upgrades glibc to 2.39-0ubuntu8.13**, which fixes CVE-2026-136270. Ubuntu published the fix hours
+  after Microsoft built the .NET 10.0.16 image this release starts from, so the image upgrades `libc6` and
+  `libc-bin` itself, to exactly that version, until a rebuilt base image exists.
+- **The image runs on .NET 10.0.16**, up from 10.0.15. Microsoft's release notes list 23 vulnerabilities fixed
+  in it, some in Windows-only components.
+
+### Fixed
+
+- **`find` cites the current line range of a chunk after an edit above it.** An unchanged method kept its old
+  `path:start-end` after lines were added above it, so the locator numbered the wrong lines. No index rebuild is
+  needed: a stale range heals the next time its file is re-indexed.
+- **`outline` on a subdirectory prints locators `read` can resolve:** `## server/Orders.cs`, not `## Orders.cs`.
+- **`outline` lists files in a fixed order**, so the same repository gives the same outline on every machine.
+- **`recall format=markdown` and `report` write Gregorian dates whatever the machine's locale.** On a Thai or
+  Arabic regional setting a 2026 date was written as 2569 or 1448.
+- **The two vector backends agree on ties**, so which one serves an index no longer shows in `find`'s answer.
+- **Editing `.gitignore` wakes the watch-mode refresh**, so a file a removed rule had hidden is indexed at once.
+- **A query in an accented or non-Latin alphabet keeps its words whole.** "Größe" and "обработчик" used to
+  leave no keyword at all. Chinese, Japanese, Korean and Thai are not segmented.
+- **A bundled file no longer ends the search for the files after it.** A one-line minified script larger than
+  the whole `tokenBudget` made every file ranked after it "withheld" while the budget was nearly empty. It is
+  now passed over and named once as withheld.
+- **Masking a line that holds many connection strings takes time in proportion to the line.** A one-line file
+  with two thousand of them took more than two seconds.
+
+### Changed
+
+- **The VS Code agent files `sankshep init` writes also name Visual Studio's edit and terminal tools**,
+  `editfiles` and `runcommandinterminal`, beside VS Code's `edit` and `execute`. Run `sankshep init` again to
+  update files you have not edited; a file you edited is left alone.
+- **Dependency updates.** SQLite 3.54.0, the .NET 10.0.16 packages, and Microsoft.ML.Tokenizers 3.0.0, which
+  ships four fewer third-party packages. Token counts, and the ids the embedding model receives, are unchanged.
 
 ## 5.0.1
 
@@ -134,8 +185,7 @@ See [Upgrading to 4.0.0](upgrading-4.0.md). No index rebuilds in this release.
   it, and such paths are reported as escaping the served `--repo` root. The index drops a stored key that a
   later checkout has put behind an outbound link instead of re-reading it.
 - **The release image and the Helm chart are signed** keylessly with cosign by the release workflow's own
-  identity, and the release verifies both signatures before it finishes. See
-  [Security → supply chain](security.md#supply-chain) for the `cosign verify` command.
+  identity, and the release verifies both signatures before it finishes.
 - **A release refuses an image with a fixable HIGH or CRITICAL vulnerability**, and requires green smoke
   results for the tagged commit.
 - **A served repository can no longer run a program when the server starts on it.** `git` is now found only
@@ -248,7 +298,7 @@ deferred with their reasons stated.
 - **A fail-closed refusal exits 1** with one line on stderr, instead of `0xE0434352` and a stack trace.
 
 **Chart 1.3.0** renders the `Host` allow-list by default, drops an unused API token from the pod, and gives
-the liveness probe a workable timeout. **Breaking for Ingress users** — see the upgrade page.
+the liveness probe a workable timeout. **Breaking for Ingress users** of that chart, which is no longer published.
 
 Runtime moves to **.NET 10** and the MCP SDK to **2.2.0**; the server answers protocol revisions
 `2024-11-05`, `2025-03-26`, `2025-06-18` and `2025-11-25`.
