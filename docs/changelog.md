@@ -10,7 +10,7 @@ Notable changes by release. The current release is **5.0.3**.
 
 ## 5.0.3
 
-*2027-01-01*
+*2027-01-02*
 
 - **The container image is no longer published; install from NuGet.** Wording on these pages was made plainer.
 
